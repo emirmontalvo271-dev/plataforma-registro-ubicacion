@@ -3,7 +3,7 @@ import PuntoForm from './components/PuntoForm';
 import MapaPuntos from './components/MapaPuntos';
 import ListaPuntos from './components/ListaPuntos';
 
-const API_URL = 'http://localhost:4000/api/puntos';
+const API_URL = `${import.meta.env.VITE_API_URL}/puntos`;
 
 export default function App() {
   const [puntos, setPuntos] = useState([]);
