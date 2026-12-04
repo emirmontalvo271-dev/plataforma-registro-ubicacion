@@ -1,11 +1,12 @@
+
 import React, { useEffect, useState } from 'react';
 
 const estadoInicial = {
   nombre: '',
   categoria: 'Estudio',
   descripcion: '',
-  latitud: '19.7525',
-  longitud: '-88.7095',
+  latitud: '18.5001',
+  longitud: '-88.2961',
 };
 
 export default function PuntoForm({
@@ -17,6 +18,7 @@ export default function PuntoForm({
 }) {
   const [form, setForm] = useState(estadoInicial);
 
+  // CARGAR DATOS PARA EDITAR
   useEffect(() => {
     if (puntoEditar) {
       setForm({
@@ -31,6 +33,7 @@ export default function PuntoForm({
     }
   }, [puntoEditar]);
 
+  // ACTUALIZAR COORDENADAS DESDE EL MAPA
   useEffect(() => {
     if (coordenadasSeleccionadas) {
       setForm((prev) => ({
@@ -41,13 +44,20 @@ export default function PuntoForm({
     }
   }, [coordenadasSeleccionadas]);
 
+  // MANEJAR CAMBIOS
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
+  // GUARDAR PUNTO
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     const ok = await onGuardar({
       nombre: form.nombre,
       categoria: form.categoria,
@@ -70,15 +80,18 @@ export default function PuntoForm({
       onSubmit={handleSubmit}
       className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4"
     >
+      {/* ENCABEZADO */}
       <div className="flex items-center justify-between gap-2">
         <div>
           <h2 className="text-lg font-semibold text-slate-800">
             {puntoEditar ? 'Editar punto' : 'Registrar nuevo punto'}
           </h2>
+
           <p className="text-xs text-slate-500">
-            Haz clic en el mapa para llenar latitud y longitud automáticamente.
+            Selecciona una ubicación en el mapa para llenar las coordenadas automáticamente.
           </p>
         </div>
+
         {puntoEditar && (
           <button
             type="button"
@@ -90,10 +103,12 @@ export default function PuntoForm({
         )}
       </div>
 
+      {/* NOMBRE DEL LUGAR */}
       <div>
         <label className="block text-sm font-medium text-slate-700 mb-1">
           Nombre del lugar
         </label>
+
         <input
           type="text"
           name="nombre"
@@ -105,10 +120,12 @@ export default function PuntoForm({
         />
       </div>
 
+      {/* CATEGORÍA */}
       <div>
         <label className="block text-sm font-medium text-slate-700 mb-1">
           Categoría
         </label>
+
         <select
           name="categoria"
           value={form.categoria}
@@ -123,11 +140,13 @@ export default function PuntoForm({
         </select>
       </div>
 
+      {/* LATITUD Y LONGITUD */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">
             Latitud
           </label>
+
           <input
             type="number"
             step="any"
@@ -138,10 +157,12 @@ export default function PuntoForm({
             className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
           />
         </div>
+
         <div>
           <label className="block text-sm font-medium text-slate-700 mb-1">
             Longitud
           </label>
+
           <input
             type="number"
             step="any"
@@ -154,10 +175,12 @@ export default function PuntoForm({
         </div>
       </div>
 
+      {/* DESCRIPCIÓN */}
       <div>
         <label className="block text-sm font-medium text-slate-700 mb-1">
           Descripción
         </label>
+
         <textarea
           name="descripcion"
           rows="3"
@@ -169,6 +192,7 @@ export default function PuntoForm({
         />
       </div>
 
+      {/* BOTÓN */}
       <button
         type="submit"
         disabled={guardando}
